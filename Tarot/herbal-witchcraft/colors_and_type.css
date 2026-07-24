@@ -1,0 +1,177 @@
+:root {
+  /* Herbal Witchcraft - Brand Color System */
+  --herbal-background: #1a1f16;
+  --herbal-foreground: #e8e0d0;
+  --herbal-card: #252b1e;
+  --herbal-card-foreground: #e8e0d0;
+  --herbal-popover: #2d3526;
+  --herbal-popover-foreground: #e8e0d0;
+  --herbal-primary: #4a6741;
+  --herbal-primary-foreground: #f5f0e8;
+  --herbal-secondary: #8b7355;
+  --herbal-accent-gold: #c9a84c;
+  --herbal-accent-rose: #c48b7a;
+  --herbal-accent-parchment: #d4c5a0;
+  --herbal-sage: #87a087;
+  --herbal-muted: #6b7260;
+  --herbal-muted-foreground: #b8b0a0;
+  --herbal-border: #3d4a32;
+  --herbal-input: #2d3526;
+  --herbal-ring: #c9a84c;
+  --herbal-radius-sm: 4px;
+  --herbal-radius-md: 8px;
+  --herbal-radius-lg: 12px;
+  --herbal-radius-xl: 16px;
+
+  /* Typography */
+  --herbal-font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --herbal-font-sans: 'Nunito', 'Segoe UI', sans-serif;
+
+  /* Shadows */
+  --herbal-shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --herbal-shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --herbal-shadow-glow-gold: 0 0 20px rgba(201, 168, 76, 0.15);
+
+  /* Semantic tokens */
+  --herbal-success: #5a8a4a;
+  --herbal-warning: #c9a84c;
+  --herbal-error: #a0524d;
+  --herbal-info: #6a8fa0;
+}
+
+.dark {
+  --herbal-background: #0f1310;
+  --herbal-foreground: #ddd8c8;
+  --herbal-card: #181e14;
+  --herbal-card-foreground: #ddd8c8;
+  --herbal-popover: #1a2116;
+  --herbal-popover-foreground: #ddd8c8;
+  --herbal-primary: #5a8050;
+  --herbal-primary-foreground: #eee8d8;
+  --herbal-muted: #4a5240;
+  --herbal-muted-foreground: #a09888;
+  --herbal-border: #2a3622;
+  --herbal-input: #1a2116;
+}
+
+.light {
+  --herbal-background: #f5f0e6;
+  --herbal-foreground: #2e2b24;
+  --herbal-card: #ede8dc;
+  --herbal-card-foreground: #2e2b24;
+  --herbal-popover: #e4dfd2;
+  --herbal-popover-foreground: #2e2b24;
+  --herbal-primary: #3d5a34;
+  --herbal-primary-foreground: #f5f0e8;
+  --herbal-secondary: #7a6548;
+  --herbal-accent-gold: #b89940;
+  --herbal-accent-rose: #b07868;
+  --herbal-accent-parchment: #c4b898;
+  --herbal-sage: #6e8a6e;
+  --herbal-muted: #b0a890;
+  --herbal-muted-foreground: #6a6050;
+  --herbal-border: #d0c8b0;
+  --herbal-input: #e8e0d0;
+  --herbal-ring: #b89940;
+  --herbal-shadow-soft: 0 1px 4px rgba(0, 0, 0, 0.04);
+  --herbal-shadow-elevated: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --herbal-shadow-glow-gold: 0 0 16px rgba(184, 153, 64, 0.12);
+}
+
+/* Typography Classes */
+.herbal-display {
+  font-family: var(--herbal-font-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.herbal-heading {
+  font-family: var(--herbal-font-serif);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.herbal-body {
+  font-family: var(--herbal-font-sans);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.herbal-caption {
+  font-family: var(--herbal-font-sans);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--herbal-muted-foreground);
+}
+
+/* Parchment Texture Background Mixin */
+.herbal-parchment-bg {
+  background-color: var(--herbal-background);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse at 80% 20%, rgba(196, 139, 122, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(135, 160, 135, 0.04) 0%, transparent 50%);
+}
+
+/* Seal Wax Button Style */
+.herbal-btn-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.5rem;
+  background: linear-gradient(135deg, #8b3a3a 0%, #a0524d 50%, #8b3a3a 100%);
+  color: #f5f0e8;
+  font-family: var(--herbal-font-serif);
+  font-weight: 500;
+  border-radius: 9999px;
+  box-shadow:
+    0 2px 6px rgba(139, 58, 58, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+}
+
+.herbal-btn-seal:hover {
+  box-shadow:
+    0 4px 12px rgba(139, 58, 58, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2),
+    var(--herbal-shadow-glow-gold);
+  transform: translateY(-1px);
+}
+
+/* Card with Specimen Frame Style */
+.herbal-specimen-card {
+  background: var(--herbal-card);
+  border: 1px solid var(--herbal-border);
+  border-radius: var(--herbal-radius-lg);
+  box-shadow: var(--herbal-shadow-soft);
+  position: relative;
+}
+
+.herbal-specimen-card::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-radius: calc(var(--herbal-radius-lg) - 2px);
+  pointer-events: none;
+}
+
+/* Scroll Display */
+.herbal-scroll-bg {
+  background: linear-gradient(
+    180deg,
+    var(--herbal-parchment, #d4c5a0) 0%,
+    #c9b898 40%,
+    #c4b290 100%
+  );
+  border-top: 2px solid var(--herbal-border);
+  border-bottom: 2px solid var(--herbal-border);
+}

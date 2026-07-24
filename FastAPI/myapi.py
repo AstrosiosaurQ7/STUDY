@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Path
+
 
 ## create FastAPI instance
 app = FastAPI()
@@ -16,5 +17,6 @@ def read_root():
 @app.get("/student/{student_id}") # ◀️装饰函数 decorator
 # 🔝app这个实例 也就是FastAPI内置了很多函数
 # 例如.get()  post()  put() delete() 等等
-def read_student(student_id: int):
+def read_student(student_id: int = Path(..., description="The ID of the student to retrieve")):
     return students[student_id]
+

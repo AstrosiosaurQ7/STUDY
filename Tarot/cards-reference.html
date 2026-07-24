@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卡牌参考 · Cards Reference</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background: var(--herbal-background); color: var(--herbal-foreground); font-family: var(--herbal-font-sans); padding: 1rem; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
+        .card-cell { background: var(--herbal-card); border: 1px solid var(--herbal-border); border-radius: 8px; padding: 0.75rem; }
+        .card-cell h3 { font-family: var(--herbal-font-serif); color: var(--herbal-accent-gold); margin: 0 0 0.25rem; font-size: 0.9rem; }
+        .card-cell .en { font-size: 0.7rem; color: var(--herbal-muted-foreground); }
+        .card-cell .kw { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 0.4rem; }
+        .card-cell .kw span { font-size: 0.6rem; padding: 2px 6px; border-radius: 10px; background: rgba(201,168,76,0.1); color: var(--herbal-muted-foreground); }
+        .card-cell.major { border-left: 3px solid var(--herbal-accent-gold); }
+        .card-cell.wands { border-left: 3px solid #e06040; }
+        .card-cell.cups { border-left: 3px solid #4080c0; }
+        .card-cell.swords { border-left: 3px solid #8090a0; }
+        .card-cell.pentacles { border-left: 3px solid #40a060; }
+        nav { position: sticky; top: 0; z-index: 10; background: var(--herbal-background); padding: 0.75rem 0; border-bottom: 1px solid var(--herbal-border); margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        nav a { color: var(--herbal-accent-gold); text-decoration: none; padding: 0.25rem 0.75rem; border: 1px solid var(--herbal-border); border-radius: 1rem; font-size: 0.8rem; }
+        nav a:hover { background: rgba(201,168,76,0.1); }
+    </style>
+</head>
+<body>
+
+<h1 class="herbal-display" style="color: var(--herbal-accent-gold); margin-bottom: 0.5rem;">📜 卡牌参考库</h1>
+<p class="herbal-body text-sm" style="color: var(--herbal-muted-foreground); margin-bottom: 1rem;">
+    共78张塔罗牌 + 36张雷诺曼 + 星骰数据。以下为标准韦特塔罗牌面参考。
+    在 <code>cards/</code> 文件夹中替换为你自己的牌面图片。
+</p>
+
+<nav>
+    <a href="#major">大阿尔卡纳 (22)</a>
+    <a href="#wands">权杖 (14)</a>
+    <a href="#cups">圣杯 (14)</a>
+    <a href="#swords">宝剑 (14)</a>
+    <a href="#pentacles">星币 (14)</a>
+    <a href="#lenormand">雷诺曼 (36)</a>
+    <a href="#dice">星骰</a>
+</nav>
+
+<div id="content"></div>
+
+<script src="js/data/tarot.js"></script>
+<script src="js/data/lenormand.js"></script>
+<script src="js/data/astrodice.js"></script>
+<script>
+function renderCards() {
+    const major = TAROT_CARDS.filter(c => c.arcana === 'major');
+    const suits = {
+        wands: TAROT_CARDS.filter(c => c.suit === 'wands'),
+        cups: TAROT_CARDS.filter(c => c.suit === 'cups'),
+        swords: TAROT_CARDS.filter(c => c.suit === 'swords'),
+        pentacles: TAROT_CARDS.filter(c => c.suit === 'pentacles'),
+    };
+
+    function cardHTML(c, cls) {
+        return `<div class="card-cell ${cls}">
+            <h3>${c.name} <small style="opacity:0.6;">${c.arcana==='major' ? c.number : c.number}</small></h3>
+            <div class="en">${c.name_en || ''} ${c.suit ? '· '+c.suit : ''}</div>
+            <p style="font-size:0.7rem;margin:0.25rem 0;opacity:0.8;">${(c.meaning_up||'').slice(0,40)}...</p>
+            <div class="kw">${(c.keywords||[]).slice(0,3).map(k => '<span>'+k+'</span>').join('')}</div>
+        </div>`;
+    }
+
+    let html = '';
+    html += '<h2 id="major" class="herbal-heading" style="color:var(--herbal-accent-gold);margin:1rem 0 0.5rem;">🃏 大阿尔卡纳 (22张)</h2>';
+    html += '<div class="card-grid">' + major.map(c => cardHTML(c, 'major')).join('') + '</div>';
+
+    for (const [suit, cards] of Object.entries(suits)) {
+        const suitNames = {wands:'权杖', cups:'圣杯', swords:'宝剑', pentacles:'星币'};
+        html += `<h2 id="${suit}" class="herbal-heading" style="color:var(--herbal-accent-gold);margin:1.5rem 0 0.5rem;">🃏 ${suitNames[suit]}牌组 (14张)</h2>`;
+        html += '<div class="card-grid">' + cards.map(c => cardHTML(c, suit)).join('') + '</div>';
+    }
+
+    // Lenormand
+    html += '<h2 id="lenormand" class="herbal-heading" style="color:var(--herbal-sage);margin:1.5rem 0 0.5rem;">🌿 雷诺曼 (36张)</h2>';
+    html += '<div class="card-grid">' + LENORMAND_CARDS.map(c => `
+        <div class="card-cell" style="border-left: 3px solid var(--herbal-sage);">
+            <h3>${c.name} <small style="opacity:0.6;">${c.id}</small></h3>
+            <div class="en">${c.name_en}</div>
+            <p style="font-size:0.7rem;margin:0.25rem 0;opacity:0.8;">${c.meaning.slice(0,40)}...</p>
+            <div class="kw">${c.keywords.slice(0,3).map(k => '<span>'+k+'</span>').join('')}</div>
+        </div>
+    `).join('') + '</div>';
+
+    // Astro Dice
+    html += '<h2 id="dice" class="herbal-heading" style="color:var(--herbal-accent-rose);margin:1.5rem 0 0.5rem;">⭐ 星骰数据</h2>';
+    html += '<h3 class="herbal-heading text-sm">行星 (10)</h3><div class="card-grid">' +
+        ASTRO_DICE.planets.map(p => `<div class="card-cell" style="border-left: 3px solid var(--herbal-sage);"><h3>${p.symbol} ${p.name}</h3><div class="en">${p.name_en}</div><div class="kw">${p.keywords.map(k=>'<span>'+k+'</span>').join('')}</div></div>`).join('') +
+        '</div>';
+    html += '<h3 class="herbal-heading text-sm" style="margin-top:1rem;">星座 (12)</h3><div class="card-grid">' +
+        ASTRO_DICE.signs.map(s => `<div class="card-cell" style="border-left: 3px solid var(--herbal-accent-gold);"><h3>${s.symbol} ${s.name}</h3><div class="en">${s.name_en} · ${s.element} · ${s.modality}</div><div class="kw">${s.keywords.map(k=>'<span>'+k+'</span>').join('')}</div></div>`).join('') +
+        '</div>';
+    html += '<h3 class="herbal-heading text-sm" style="margin-top:1rem;">宫位 (12)</h3><div class="card-grid">' +
+        ASTRO_DICE.houses.map(h => `<div class="card-cell" style="border-left: 3px solid var(--herbal-accent-rose);"><h3>${h.name}</h3><div class="en">${h.name_en} · ${h.area}</div><div class="kw">${h.keywords.map(k=>'<span>'+k+'</span>').join('')}</div></div>`).join('') +
+        '</div>';
+
+    document.getElementById('content').innerHTML = html;
+}
+renderCards();
+</script>
+</body>
+</html>

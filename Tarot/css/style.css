@@ -1,0 +1,1095 @@
+/* ================================================================
+   TAROT · 塔罗牌测算 — Mobile-First Responsive Stylesheet
+   Herbal Witchcraft Design System
+   ================================================================ */
+
+/* ----- CSS Reset & Base ----- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--herbal-font-sans);
+  background: var(--herbal-background);
+  color: var(--herbal-foreground);
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+img, svg { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+input, textarea { font-family: inherit; font-size: inherit; }
+
+/* ================================================================
+   THEME — Dark Mode (default, :root)
+   ================================================================ */
+:root {
+  --herbal-background: #1a1f16;
+  --herbal-foreground: #e8e0d0;
+  --herbal-card: #252b1e;
+  --herbal-card-foreground: #e8e0d0;
+  --herbal-popover: #2d3526;
+  --herbal-popover-foreground: #e8e0d0;
+  --herbal-primary: #4a6741;
+  --herbal-primary-foreground: #f5f0e8;
+  --herbal-secondary: #8b7355;
+  --herbal-accent-gold: #c9a84c;
+  --herbal-accent-rose: #c48b7a;
+  --herbal-accent-parchment: #d4c5a0;
+  --herbal-sage: #87a087;
+  --herbal-muted: #6b7260;
+  --herbal-muted-foreground: #b8b0a0;
+  --herbal-border: #3d4a32;
+  --herbal-input: #2d3526;
+  --herbal-ring: #c9a84c;
+  --herbal-radius-sm: 4px;
+  --herbal-radius-md: 8px;
+  --herbal-radius-lg: 12px;
+  --herbal-radius-xl: 16px;
+
+  --herbal-font-serif: 'Cormorant Garamond', 'Georgia', 'Noto Serif SC', serif;
+  --herbal-font-sans: 'Nunito', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  --herbal-shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --herbal-shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --herbal-shadow-glow-gold: 0 0 20px rgba(201, 168, 76, 0.15);
+
+  --herbal-success: #5a8a4a;
+  --herbal-warning: #c9a84c;
+  --herbal-error: #a0524d;
+  --herbal-info: #6a8fa0;
+
+  --tab-height: 64px;
+}
+
+/* ================================================================
+   THEME — Explicit .dark class (same as :root for explicit usage)
+   ================================================================ */
+html.dark {
+  --herbal-background: #1a1f16;
+  --herbal-foreground: #e8e0d0;
+  --herbal-card: #252b1e;
+  --herbal-card-foreground: #e8e0d0;
+  --herbal-popover: #2d3526;
+  --herbal-popover-foreground: #e8e0d0;
+  --herbal-primary: #4a6741;
+  --herbal-primary-foreground: #f5f0e8;
+  --herbal-secondary: #8b7355;
+  --herbal-accent-gold: #c9a84c;
+  --herbal-accent-rose: #c48b7a;
+  --herbal-accent-parchment: #d4c5a0;
+  --herbal-sage: #87a087;
+  --herbal-muted: #6b7260;
+  --herbal-muted-foreground: #b8b0a0;
+  --herbal-border: #3d4a32;
+  --herbal-input: #2d3526;
+  --herbal-ring: #c9a84c;
+  --herbal-shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --herbal-shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --herbal-shadow-glow-gold: 0 0 20px rgba(201, 168, 76, 0.15);
+}
+
+/* ================================================================
+   THEME — Light Mode
+   ================================================================ */
+html.light {
+  --herbal-background: #f5f0e8;
+  --herbal-foreground: #2e2b24;
+  --herbal-card: #fffef9;
+  --herbal-card-foreground: #2e2b24;
+  --herbal-popover: #f0ebe0;
+  --herbal-popover-foreground: #2e2b24;
+  --herbal-primary: #5a8a4a;
+  --herbal-primary-foreground: #fff;
+  --herbal-secondary: #7a6548;
+  --herbal-accent-gold: #b8942e;
+  --herbal-accent-rose: #b87068;
+  --herbal-accent-parchment: #c4b898;
+  --herbal-sage: #6b8b6b;
+  --herbal-muted: #c4bda8;
+  --herbal-muted-foreground: #6b5d40;
+  --herbal-border: #d4c5a0;
+  --herbal-input: #ede4d4;
+  --herbal-ring: #b8942e;
+  --herbal-shadow-soft: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --herbal-shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --herbal-shadow-glow-gold: 0 0 16px rgba(184, 148, 46, 0.12);
+}
+
+/* ================================================================
+   TYPOGRAPHY
+   ================================================================ */
+.herbal-display {
+  font-family: var(--herbal-font-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.herbal-heading {
+  font-family: var(--herbal-font-serif);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+.herbal-body {
+  font-family: var(--herbal-font-sans);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+.herbal-caption {
+  font-family: var(--herbal-font-sans);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--herbal-muted-foreground);
+}
+
+/* ================================================================
+   PARCHMENT TEXTURE BACKGROUND
+   ================================================================ */
+.herbal-parchment-bg {
+  background-color: var(--herbal-background);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse at 80% 20%, rgba(196, 139, 122, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(135, 160, 135, 0.04) 0%, transparent 50%);
+}
+html.light .herbal-parchment-bg {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(184, 148, 46, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse at 80% 20%, rgba(184, 112, 104, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(107, 139, 107, 0.05) 0%, transparent 50%);
+}
+
+/* ================================================================
+   CARD WITH SPECIMEN FRAME (primary card pattern)
+   ================================================================ */
+.herbal-specimen-card {
+  background: var(--herbal-card);
+  border: 1px solid var(--herbal-border);
+  border-radius: var(--herbal-radius-lg);
+  box-shadow: var(--herbal-shadow-soft);
+  position: relative;
+}
+.herbal-specimen-card::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-radius: calc(var(--herbal-radius-lg) - 2px);
+  pointer-events: none;
+}
+html.light .herbal-specimen-card::before {
+  border-color: rgba(184, 148, 46, 0.18);
+}
+
+/* Rose-tinted card variant */
+.herbal-specimen-card-rose {
+  background: var(--herbal-card);
+  border: 1px solid rgba(196, 139, 122, 0.3);
+  border-radius: var(--herbal-radius-lg);
+  box-shadow: var(--herbal-shadow-soft);
+  position: relative;
+}
+.herbal-specimen-card-rose::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(196, 139, 122, 0.15);
+  border-radius: calc(var(--herbal-radius-lg) - 2px);
+  pointer-events: none;
+}
+html.light .herbal-specimen-card-rose::before {
+  border-color: rgba(184, 112, 104, 0.18);
+}
+
+/* ================================================================
+   SEAL WAX BUTTON
+   ================================================================ */
+.herbal-btn-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.5rem;
+  background: linear-gradient(135deg, #8b3a3a 0%, #a0524d 50%, #8b3a3a 100%);
+  color: #f5f0e8;
+  font-family: var(--herbal-font-serif);
+  font-weight: 500;
+  border-radius: 9999px;
+  box-shadow:
+    0 2px 6px rgba(139, 58, 58, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+}
+.herbal-btn-seal:hover {
+  box-shadow:
+    0 4px 12px rgba(139, 58, 58, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2),
+    var(--herbal-shadow-glow-gold);
+  transform: translateY(-1px);
+}
+.herbal-btn-seal:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(139, 58, 58, 0.3), inset 0 1px 2px rgba(255,255,255,0.1);
+}
+
+/* Rose variant button */
+.herbal-btn-rose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.25rem;
+  background: linear-gradient(135deg, rgba(196, 139, 122, 0.3) 0%, rgba(196, 139, 122, 0.5) 100%);
+  color: #f5f0e8;
+  font-family: var(--herbal-font-sans);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(196, 139, 122, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.herbal-btn-rose:hover {
+  background: linear-gradient(135deg, rgba(196, 139, 122, 0.5) 0%, rgba(196, 139, 122, 0.7) 100%);
+  box-shadow: 0 2px 8px rgba(196, 139, 122, 0.3);
+}
+.herbal-btn-rose:active { transform: scale(0.97); }
+
+/* ================================================================
+   SCROLL DISPLAY (parchment result pages)
+   ================================================================ */
+.herbal-scroll-bg {
+  background: linear-gradient(180deg, #d4c5a0 0%, #c9b898 40%, #c4b290 100%);
+  border-top: 2px solid var(--herbal-border);
+  border-bottom: 2px solid var(--herbal-border);
+}
+
+/* ================================================================
+   GOLD ACCENT LINE
+   ================================================================ */
+.gold-line {
+  width: 3rem;
+  height: 1px;
+  background-color: var(--herbal-accent-gold);
+}
+
+/* ================================================================
+   PAGE TRANSITIONS
+   ================================================================ */
+.page {
+  display: none;
+  animation: pageFadeIn 0.3s ease;
+}
+.page.active {
+  display: block;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ================================================================
+   BOTTOM TAB BAR — Mobile Optimized
+   ================================================================ */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: calc(var(--tab-height) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background-color: var(--herbal-card);
+  border-top: 1px solid var(--herbal-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+/* On tablets/desktop, constrain tab bar width and center it */
+@media (min-width: 500px) {
+  .tab-bar {
+    max-width: 448px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: var(--herbal-radius-lg) var(--herbal-radius-lg) 0 0;
+  }
+}
+
+.tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 56px;
+  min-height: 48px;
+  padding: 4px 8px;
+  color: var(--herbal-muted-foreground);
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--herbal-font-sans);
+  font-size: 0.6875rem;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab-btn.active {
+  color: var(--herbal-accent-gold);
+}
+.tab-btn.active span {
+  font-weight: 600;
+}
+.tab-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ================================================================
+   CARD SLOT IN SPREAD (Tarot / Lenormand card drawing)
+   ================================================================ */
+.card-slot {
+  width: 6rem;
+  height: 9rem;
+  border-radius: var(--herbal-radius-md);
+  border: 1px solid var(--herbal-border);
+  background: var(--herbal-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card-slot:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--herbal-shadow-glow-gold);
+}
+.card-slot.drawn {
+  border-color: var(--herbal-accent-gold);
+  box-shadow: var(--herbal-shadow-glow-gold);
+}
+
+/* Responsive card slot sizes */
+@media (max-width: 360px) {
+  .card-slot {
+    width: 5rem;
+    height: 7.5rem;
+  }
+}
+@media (min-width: 400px) {
+  .card-slot {
+    width: 6rem;
+    height: 9rem;
+  }
+}
+
+/* ================================================================
+   CARD FLIP ANIMATION
+   ================================================================ */
+.card-container {
+  perspective: 800px;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--herbal-radius-md);
+}
+.card-front {
+  transform: rotateY(180deg);
+  background: var(--herbal-card);
+  border: 1px solid var(--herbal-accent-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+/* ================================================================
+   DICE ROLL ANIMATION
+   ================================================================ */
+@keyframes diceRoll {
+  0% { transform: rotate(0deg) scale(0.5); opacity: 0; }
+  30% { transform: rotate(120deg) scale(1.1); opacity: 1; }
+  60% { transform: rotate(240deg) scale(0.9); }
+  100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+.dice-rolling {
+  animation: diceRoll 0.8s ease-out;
+}
+
+/* ================================================================
+   SHUFFLE ANIMATION
+   ================================================================ */
+@keyframes shuffle {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px) rotate(-3deg); }
+  50% { transform: translateX(10px) rotate(3deg); }
+  75% { transform: translateX(-5px) rotate(-1deg); }
+  100% { transform: translateX(0); }
+}
+.card-shuffling {
+  animation: shuffle 0.3s ease-in-out;
+}
+
+/* ================================================================
+   SUGAR / PROGRESS BAR
+   ================================================================ */
+.sugar-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: rgba(201, 168, 76, 0.15);
+}
+.sugar-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+/* ================================================================
+   MODAL OVERLAY
+   ================================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+.modal-content {
+  background: var(--herbal-card);
+  border: 1px solid var(--herbal-border);
+  border-radius: var(--herbal-radius-xl);
+  padding: 1.5rem;
+  max-width: 320px;
+  width: 90%;
+  box-shadow: var(--herbal-shadow-elevated);
+}
+
+/* ================================================================
+   ZODIAC SCROLL
+   ================================================================ */
+.zodiac-scroll::-webkit-scrollbar { display: none; }
+.zodiac-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.zodiac-chip {
+  flex-shrink: 0;
+  width: 4rem;
+  padding: 0.75rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: var(--herbal-radius-lg);
+  border: 1px solid var(--herbal-border);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  scroll-snap-align: start;
+  /* Dark mode default */
+  background-color: rgba(37, 43, 30, 0.8);
+  color: var(--herbal-accent-gold);
+}
+.zodiac-chip:active {
+  background-color: var(--herbal-card);
+  border-color: var(--herbal-accent-gold);
+}
+.zodiac-chip span {
+  font-family: var(--herbal-font-sans);
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  color: var(--herbal-muted-foreground);
+}
+/* Light mode — subtle green tint matching prototype */
+html.light .zodiac-chip {
+  background-color: rgba(61, 90, 52, 0.08);
+}
+html.light .zodiac-chip:active {
+  background-color: rgba(61, 90, 52, 0.14);
+}
+
+/* ================================================================
+   SPREAD SELECTOR
+   ================================================================ */
+.spread-option {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--herbal-border);
+}
+.spread-option.selected {
+  border-color: var(--herbal-accent-gold) !important;
+  box-shadow: var(--herbal-shadow-glow-gold);
+}
+
+/* ================================================================
+   TAG / CHIP
+   ================================================================ */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.tag:hover { transform: scale(1.05); }
+
+/* ================================================================
+   BOTANIC DIVIDER
+   ================================================================ */
+.botanic-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+.botanic-divider::before,
+.botanic-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--herbal-border);
+}
+
+/* ================================================================
+   RESULT PARCHMENT (light paper on all themes)
+   ================================================================ */
+.result-parchment {
+  background-color: #f0e8d4;
+  border: 1px solid #c9bda0;
+  border-radius: var(--herbal-radius-lg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 1.25rem;
+  position: relative;
+}
+.result-parchment::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: calc(var(--herbal-radius-lg) - 3px);
+  pointer-events: none;
+}
+
+/* ================================================================
+   DIVINATION HUB — Large Portal Cards
+   ================================================================ */
+.div-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--herbal-border);
+  background: var(--herbal-card);
+  border-radius: var(--herbal-radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.div-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--herbal-shadow-glow-gold);
+}
+.div-card::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  border-radius: calc(var(--herbal-radius-lg) - 2px);
+  pointer-events: none;
+}
+.div-card-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+}
+
+/* Divination List Card — full-width cards with tags */
+.div-list-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--herbal-border);
+  background: var(--herbal-card);
+  border-radius: var(--herbal-radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.div-list-card:hover {
+  transform: translateX(2px);
+  box-shadow: var(--herbal-shadow-glow-gold);
+}
+.div-list-card::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  border-radius: calc(var(--herbal-radius-lg) - 2px);
+  pointer-events: none;
+}
+.div-list-card .div-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.div-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-family: var(--herbal-font-sans);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* ================================================================
+   DAILY FORTUNE SCROLL
+   ================================================================ */
+.daily-fortune-scroll {
+  background: linear-gradient(180deg,
+    rgba(212, 197, 160, 0.12) 0%,
+    rgba(201, 184, 152, 0.15) 40%,
+    rgba(196, 178, 144, 0.12) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: var(--herbal-radius-lg);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.daily-fortune-scroll::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--herbal-accent-gold), transparent);
+  opacity: 0.4;
+}
+.daily-fortune-scroll::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--herbal-accent-gold), transparent);
+  opacity: 0.4;
+}
+
+/* ================================================================
+   GREEN BANNER (divination page header)
+   ================================================================ */
+.herbal-green-banner {
+  background: linear-gradient(135deg, rgba(74, 103, 65, 0.2) 0%, rgba(135, 160, 135, 0.15) 100%);
+  border: 1px solid rgba(135, 160, 135, 0.2);
+  border-radius: var(--herbal-radius-md);
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+html.light .herbal-green-banner {
+  background: linear-gradient(135deg, rgba(61, 90, 52, 0.1) 0%, rgba(107, 139, 107, 0.08) 100%);
+  border: 1px solid rgba(107, 139, 107, 0.2);
+}
+
+/* ================================================================
+   PROFILE PAGE — Section Header with Accent Bar
+   ================================================================ */
+.section-accent-header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.25rem;
+}
+.section-accent-bar {
+  width: 3px;
+  height: 1.125rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.section-accent-bar.rose { background-color: var(--herbal-accent-rose); }
+.section-accent-bar.gold { background-color: var(--herbal-accent-gold); }
+.section-accent-bar.sage { background-color: var(--herbal-sage); }
+
+/* ================================================================
+   PROFILE PAGE — List Items
+   ================================================================ */
+.profile-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid var(--herbal-border);
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  font-family: var(--herbal-font-sans);
+  font-size: 0.875rem;
+  color: var(--herbal-card-foreground);
+}
+.profile-list-item:last-child { border-bottom: none; }
+.profile-list-item:hover {
+  background-color: rgba(201, 168, 76, 0.04);
+}
+.profile-accent-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.profile-accent-dot.rose { background-color: var(--herbal-accent-rose); }
+.profile-accent-dot.gold { background-color: var(--herbal-accent-gold); }
+.profile-accent-dot.sage { background-color: var(--herbal-sage); }
+
+/* ================================================================
+   PROFILE HEADER CARD
+   ================================================================ */
+.profile-header-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+/* ================================================================
+   PERSON AVATAR
+   ================================================================ */
+.person-avatar {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--herbal-font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+}
+.person-avatar.rose-grad {
+  background: linear-gradient(135deg, var(--herbal-accent-rose), #a06860);
+}
+.person-avatar.sage-grad {
+  background: linear-gradient(135deg, var(--herbal-sage), #5a7a5a);
+}
+
+/* ================================================================
+   CP READING TYPE CARD
+   ================================================================ */
+.cp-reading-card {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: var(--herbal-radius-lg);
+  background: var(--herbal-card);
+  border: 1px solid var(--herbal-border);
+}
+.cp-reading-card:hover {
+  border-color: rgba(196, 139, 122, 0.4);
+  transform: translateX(2px);
+}
+.cp-reading-card .reading-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.25rem;
+}
+
+/* ================================================================
+   HISTORY LIST ITEM
+   ================================================================ */
+.history-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-bottom: 1px solid var(--herbal-border);
+}
+.history-list-item:last-child { border-bottom: none; }
+.history-list-item:hover {
+  background-color: rgba(201, 168, 76, 0.04);
+}
+
+/* ================================================================
+   TOAST
+   ================================================================ */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--herbal-card);
+  color: var(--herbal-accent-gold);
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  z-index: 200;
+  border: 1px solid var(--herbal-border);
+  box-shadow: var(--herbal-shadow-elevated);
+  font-family: var(--herbal-font-serif);
+  animation: fadeIn 0.3s ease;
+}
+
+/* ================================================================
+   SCROLLBAR HIDE UTILITY
+   ================================================================ */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ================================================================
+   SECTION SPACER
+   ================================================================ */
+.section-spacer { height: 0.5rem; }
+
+/* ================================================================
+   GLOBAL RESPONSIVE ADJUSTMENTS
+   ================================================================ */
+
+/* Ensure pages have proper bottom padding for tab bar + safe area */
+.page.active > main,
+.page.active > .main-content {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Larger touch targets on mobile */
+@media (max-width: 480px) {
+  button, [role="button"], .cursor-pointer {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  /* Exception for small inline elements */
+  .tag, .herbal-caption { min-height: auto; min-width: auto; }
+}
+
+/* Responsive font minimums */
+@media (max-width: 360px) {
+  html { font-size: 14px; }
+}
+@media (min-width: 480px) {
+  html { font-size: 16px; }
+}
+
+/* ================================================================
+   UTILITY CLASSES (used by app.js inline)
+   ================================================================ */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1; min-width: 0; }
+.flex-shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }
+.w-full { width: 100%; }
+.relative { position: relative; }
+.overflow-hidden { overflow: hidden; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-5 { margin-bottom: 1.25rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-5 { margin-top: 1.25rem; }
+.mt-6 { margin-top: 1.5rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-4 { padding-top: 1rem; }
+.pt-6 { padding-top: 1.5rem; }
+.pt-12 { padding-top: 3rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-8 { padding-bottom: 2rem; }
+.pb-24 { padding-bottom: 6rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.px-8 { padding-left: 2rem; padding-right: 2rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.p-1 { padding: 0.25rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-8 { padding: 2rem; }
+.pl-4 { padding-left: 1rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.ml-auto { margin-left: auto; }
+.whitespace-nowrap { white-space: nowrap; }
+.leading-relaxed { line-height: 1.625; }
+.italic { font-style: italic; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: var(--herbal-radius-lg); }
+.rounded-xl { border-radius: var(--herbal-radius-xl); }
+.rounded-2xl { border-radius: var(--herbal-radius-xl); }
+.rounded-md { border-radius: var(--herbal-radius-md); }
+.cursor-pointer { cursor: pointer; }
+.transition-transform { transition-property: transform; }
+.duration-200 { transition-duration: 200ms; }
+.duration-300 { transition-duration: 300ms; }
+.pointer-events-none { pointer-events: none; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.flex-wrap { flex-wrap: wrap; }
+.min-w-0 { min-width: 0; }
+.min-h-screen { min-height: 100dvh; }
+.max-w-md { max-width: 28rem; /* 448px */ }
+.max-w-xs { max-width: 20rem; /* 320px */ }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.opacity-20 { opacity: 0.2; }
+.opacity-40 { opacity: 0.4; }
+.opacity-50 { opacity: 0.5; }
+.opacity-75 { opacity: 0.75; }
+.opacity-90 { opacity: 0.9; }
+.resize-none { resize: none; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.snap-x { scroll-snap-type: x mandatory; }
+.snap-start { scroll-snap-align: start; }
+.snap-mandatory { scroll-snap-type: x mandatory; }
+.bg-transparent { background: transparent; }
+.border-none { border: none; }
+.outline-none { outline: none; }
+.self-start { align-self: flex-start; }
+.self-end { align-self: flex-end; }
+.grid { display: grid; }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.aspect-square { aspect-ratio: 1; }
+.w-9 { width: 2.25rem; }
+.h-9 { height: 2.25rem; }
+.h-px { height: 1px; }
+.w-16 { width: 4rem; }
+.h-16 { height: 4rem; }
+.w-14 { width: 3.5rem; }
+.h-14 { height: 3.5rem; }
+.w-12 { width: 3rem; }
+.h-12 { height: 3rem; }
+.w-11 { width: 2.75rem; }
+.h-11 { height: 2.75rem; }
+.w-10 { width: 2.5rem; }
+.h-10 { height: 2.5rem; }
+.w-8 { width: 2rem; }
+.h-8 { height: 2rem; }
+.w-4 { width: 1rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-6 { height: 1.5rem; }
+.h-40 { height: 10rem; }
+.z-10 { z-index: 10; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+.top-0 { top: 0; }
+.top-2 { top: 0.5rem; }
+.top-4 { top: 1rem; }
+.right-2 { right: 0.5rem; }
+.left-0 { left: 0; }
+.left-4 { left: 1rem; }
+.right-0 { right: 0; }
+.bottom-0 { bottom: 0; }
+.inset-0 { inset: 0; }
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.static { position: static; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-normal { font-weight: 400; }
+.text-current { color: currentColor; }
+.hover\:scale-\[1\.01\]:hover { transform: scale(1.01); }
+.hover\:scale-\[1\.02\]:hover { transform: scale(1.02); }
+.hover\:scale-\[1\.03\]:hover { transform: scale(1.03); }
+.-mt-4 { margin-top: -1rem; }
+.left-1\/2 { left: 50%; }
+.-translate-x-1\/2 { transform: translateX(-50%); }
+.backdrop-blur { backdrop-filter: blur(8px); }
+.underline { text-decoration: underline; }

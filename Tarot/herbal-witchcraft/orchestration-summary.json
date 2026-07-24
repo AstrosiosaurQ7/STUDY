@@ -1,0 +1,200 @@
+{
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.06.8",
+    "version_source": "skill-version.json",
+    "runtime_skill_dir": "c:\\Users\\joeoi\\.trae-cn\\builtin\\design\\default\\skills\\solo-design",
+    "recorded_at": "2026-07-22T16:55:00.000Z"
+  },
+  "project": {
+    "name": "草药巫师·塔罗与占卜",
+    "path": "d:\\STUDY\\Tarot\\herbal-witchcraft",
+    "operation": "create",
+    "deviceType": "mobile",
+    "language": "zh-CN",
+    "dashboardMode": false,
+    "intentProfile": {
+      "caseFamily": "free_exploration",
+      "graphicStrategy": null,
+      "sourceType": null,
+      "routingReason": "New mobile app UI project with detailed PRD, no Library, no restoration target"
+    },
+    "replicationMode": null,
+    "sourceUrl": null,
+    "designRead": "Mobile app UI / young mysticism enthusiasts / warm organic vintage with handcrafted depth / balanced / avoid neon glow or cold sci-fi",
+    "designDials": {
+      "layoutVariance": 3,
+      "motionIntensity": 2,
+      "visualDensity": 3
+    },
+    "styleDefinitionBrief": "Herbal Witchcraft: deep forest green & sage palette with aged gold accents on parchment-textured dark backgrounds. Serif display font (Cormorant Garamond) for titles, rounded sans (Nunito) for body. Seal wax buttons, specimen frame cards, botanical illustration accents. Warm, organic, handcrafted mysticism.",
+    "styleContinuityAnchors": {
+      "colorSystem": {
+        "primaryColorRole": "Forest green (#4a6741) used for primary actions, active states, and key interactive elements",
+        "brandHuePolicy": "Support hues limited to aged gold (#c9a84c) for accents, dusk rose (#c48b7a) for warmth, sage (#87a087) for secondary elements. No neon or saturated digital colors.",
+        "stateColors": "Semantic states only: success (herb green), warning (gold), error (terra cotta), info (sage blue)"
+      },
+      "shapeSystem": "Organic rounded corners (radius-lg: 12px), circular elements for dice/cards, pill-shaped buttons (seal wax style)",
+      "typographySystem": "Display: Cormorant Garamond 600. Heading: Cormorant Garamond 500. Body: Nunito 400. Caption: Nunito 400 uppercase tracked. All text on parchment/dark surfaces in warm cream (#e8e0d0).",
+      "spacingSystem": "Compact mobile spacing: 16px base, 12px section gaps, 8px component gaps. Generous padding for specimen cards (16px).",
+      "componentLanguage": "Specimen-frame cards, seal wax pill buttons, parchment scroll sections, botanical divider ornaments",
+      "surfaceAndDepth": "Dark forest green background with radial gradient overlays. Cards: darker green with gold inner border. Elevated: subtle shadow. Floating: deeper shadow + gold glow.",
+      "imageryAndIconography": "Hand-drawn botanical illustrations (herbs, flowers, celestial symbols). Minimal icon usage. Decorative herb borders and corner ornaments.",
+      "interactionTone": "Gentle, warm micro-interactions. Soft hover lift on cards. Smooth transitions. Loading states with cauldron bubbling metaphor."
+    },
+    "sharedProjectShellContract": {
+      "navigationShell": "Bottom tab bar with 4 items: 首页, 自测, 磕糖, 档案. Height: 64px. Flow-bottom position. Active state: gold color + subtle glow.",
+      "primaryColorSystem": "Single primary: forest green #4a6741. Gold #c9a84c for accents and active states.",
+      "typographySystem": "Cormorant Garamond for display/heading, Nunito for body/caption",
+      "radiusScale": "sm:4, md:8, lg:12, xl:16",
+      "surfaceDepthModel": "Background: dark forest with gradients. Cards: specimen frame style with inner gold border. Floating: elevated shadow.",
+      "ctaStyle": "Seal wax pill buttons: deep terra cotta gradient, rounded-full, gold border accent, warm cream text",
+      "alignmentRules": "Center-aligned headers, left-aligned body text, consistent 16px horizontal padding on all pages"
+    }
+  },
+  "designSource": {
+    "operatingMode": "free-explore",
+    "libraryIdentity": null,
+    "cssFilePath": "d:\\STUDY\\Tarot\\herbal-witchcraft\\colors_and_type.css",
+    "brandPrefix": "herbal",
+    "themeMode": "dark"
+  },
+  "pages": [
+    {
+      "nodeId": "page-home",
+      "slug": "home",
+      "title": "首页（草药温室）",
+      "htmlSrc": "pages/home.html",
+      "pageIndex": 1,
+      "pageType": "showcase",
+      "viewportMode": "document-scroll",
+      "businessScenario": "App landing with three main divination entry points and daily herbal fortune",
+      "visualNorthStar": "Warm greenhouse atmosphere with botanical illustrations framing three mystical portals, daily fortune herb card at top, scroll-down reveals seasonal horoscope",
+      "compositionPattern": "Vertical scroll with hero daily-fortune card, three portal cards in a row, seasonal section below",
+      "continuityAnchors": ["bottom tab bar", "parchment background", "seal wax button style"],
+      "imagePlan": ["hero-parchment-bg.jpg"],
+      "qualityRisks": []
+    },
+    {
+      "nodeId": "page-tarot",
+      "slug": "tarot",
+      "title": "塔罗抽牌",
+      "htmlSrc": "pages/tarot.html",
+      "pageIndex": 2,
+      "pageType": "task-driven",
+      "viewportMode": "document-scroll",
+      "businessScenario": "Tarot card drawing with spread selection, shuffle animation, wish input, card flip, AI interpretation",
+      "visualNorthStar": "Tarot cards laid out on parchment cloth, spread selector at top, card fan shuffle animation, elegant flip reveals with botanical card backs",
+      "compositionPattern": "Step flow: spread select -> wish input -> card positions (face down) -> flip to reveal -> AI reading",
+      "continuityAnchors": ["bottom tab bar", "parchment background", "specimen card style"],
+      "imagePlan": ["tarot-card-back.jpg"],
+      "qualityRisks": ["complex interactive flow needs clear visual states"]
+    },
+    {
+      "nodeId": "page-lenormand",
+      "slug": "lenormand",
+      "title": "雷诺曼抽牌",
+      "htmlSrc": "pages/lenormand.html",
+      "pageIndex": 3,
+      "pageType": "task-driven",
+      "viewportMode": "document-scroll",
+      "businessScenario": "Lenormand card reading with 3/5/9-grid spread options, practical daily/CP readings",
+      "visualNorthStar": "Vintage botanical playing cards on green felt table, grid layout for Grand Tableau, warm candlelit atmosphere",
+      "compositionPattern": "Spread selector -> card grid (face down) -> reveal sequence -> practical interpretation text",
+      "continuityAnchors": ["bottom tab bar", "parchment background", "specimen card style"],
+      "imagePlan": [],
+      "qualityRisks": []
+    },
+    {
+      "nodeId": "page-astro-dice",
+      "slug": "astro-dice",
+      "title": "星骰投掷",
+      "type": "page",
+      "version": 1,
+      "htmlSrc": "pages/astro-dice.html",
+      "pageIndex": 4,
+      "pageType": "task-driven",
+      "viewportMode": "document-scroll",
+      "businessScenario": "Astrology dice throwing with 3 dice (planet + zodiac + house), quick yes/no answers",
+      "visualNorthStar": "Three ornate dice with herbal/crystal carvings tumbling onto parchment surface, soft colors, hexagonal dice faces",
+      "compositionPattern": "Question input area -> throw button -> dice display area -> interpretation card",
+      "continuityAnchors": ["bottom tab bar", "parchment background"],
+      "imagePlan": ["astro-dice-set.jpg"],
+      "qualityRisks": []
+    },
+    {
+      "nodeId": "page-cp-portal",
+      "slug": "cp-portal",
+      "title": "CP测算（糖分工厂）",
+      "htmlSrc": "pages/cp-portal.html",
+      "pageIndex": 5,
+      "pageType": "task-driven",
+      "viewportMode": "document-scroll",
+      "businessScenario": "CP analysis entry: select two people, choose reading type (synastry/nakshatra/comprehensive)",
+      "visualNorthStar": "Playful yet mystical dual-portrait setup with herbal vine connecting two profiles, sweet/fun CP labels, candy-colored accent touches",
+      "compositionPattern": "Two person selector cards with saved profiles, divider vine ornament, reading type cards below",
+      "continuityAnchors": ["bottom tab bar", "parchment background", "seal wax button style"],
+      "imagePlan": [],
+      "qualityRisks": []
+    },
+    {
+      "nodeId": "page-result",
+      "slug": "result",
+      "title": "秘典报告（结果展示）",
+      "htmlSrc": "pages/result.html",
+      "pageIndex": 6,
+      "pageType": "information-dense",
+      "viewportMode": "document-scroll",
+      "businessScenario": "Parchment-style scroll report with radar chart, AI deep reading, social sharing card generation",
+      "visualNorthStar": "Long parchment scroll unfurling with ornate header, illustrated sections, botanical dividers, sharing CTA at bottom",
+      "compositionPattern": "Scroll document: header with seal -> radar/score summary -> detailed reading sections -> share poster CTA",
+      "continuityAnchors": ["parchment scroll background", "specimen card style", "seal wax button style"],
+      "imagePlan": ["result-parchment-header.jpg"],
+      "qualityRisks": ["long content page needs clear visual hierarchy"]
+    },
+    {
+      "nodeId": "page-archive",
+      "slug": "archive",
+      "title": "档案库（我的魔药包）",
+      "htmlSrc": "pages/archive.html",
+      "pageIndex": 7,
+      "pageType": "information-dense",
+      "viewportMode": "document-scroll",
+      "businessScenario": "Saved profiles for self and friends/CPs with birthday info, organized like herb specimen jars",
+      "visualNorthStar": "Cabinet of curiosity with apothecary jars labeled with saved profiles, warm wood shelf background, add-new-jar button",
+      "compositionPattern": "Profile cards in grid (2 columns), each styled as apothecary jar/specimen label, floating add button",
+      "continuityAnchors": ["bottom tab bar", "parchment background", "specimen card style"],
+      "imagePlan": [],
+      "qualityRisks": []
+    }
+  ],
+  "wiringPlan": [
+    { "sourceNodeId": "page-home", "domId": "cta-tarot", "targetPageId": "page-tarot" },
+    { "sourceNodeId": "page-home", "domId": "cta-cp", "targetPageId": "page-cp-portal" },
+    { "sourceNodeId": "page-tarot", "domId": "cta-result", "targetPageId": "page-result" },
+    { "sourceNodeId": "page-lenormand", "domId": "cta-result", "targetPageId": "page-result" },
+    { "sourceNodeId": "page-astro-dice", "domId": "cta-result", "targetPageId": "page-result" },
+    { "sourceNodeId": "page-cp-portal", "domId": "cta-result", "targetPageId": "page-result" }
+  ],
+  "hiddenInteractionPlan": [
+    { "sourceNodeId": "page-home", "domId": "nav-tarot", "targetPageId": "page-tarot", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-home", "domId": "nav-cp", "targetPageId": "page-cp-portal", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-home", "domId": "nav-archive", "targetPageId": "page-archive", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-tarot", "domId": "nav-home", "targetPageId": "page-home", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-tarot", "domId": "nav-cp", "targetPageId": "page-cp-portal", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-tarot", "domId": "nav-archive", "targetPageId": "page-archive", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-lenormand", "domId": "nav-home", "targetPageId": "page-home", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-lenormand", "domId": "nav-cp", "targetPageId": "page-cp-portal", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-lenormand", "domId": "nav-archive", "targetPageId": "page-archive", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-astro-dice", "domId": "nav-home", "targetPageId": "page-home", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-astro-dice", "domId": "nav-cp", "targetPageId": "page-cp-portal", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-astro-dice", "domId": "nav-archive", "targetPageId": "page-archive", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-cp-portal", "domId": "nav-home", "targetPageId": "page-home", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-cp-portal", "domId": "nav-tarot", "targetPageId": "page-tarot", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-cp-portal", "domId": "nav-archive", "targetPageId": "page-archive", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-result", "domId": "back-previous", "targetPageId": "page-home", "hideEdge": true, "reason": "back" },
+    { "sourceNodeId": "page-archive", "domId": "nav-home", "targetPageId": "page-home", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-archive", "domId": "nav-tarot", "targetPageId": "page-tarot", "hideEdge": true, "reason": "tab bar" },
+    { "sourceNodeId": "page-archive", "domId": "nav-cp", "targetPageId": "page-cp-portal", "hideEdge": true, "reason": "tab bar" }
+  ]
+}

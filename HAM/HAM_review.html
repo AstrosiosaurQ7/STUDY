@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>业余无线电 A 类操作证 · 学习手册</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --surface2: #1a2234;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7cfc00;
+    --text: #e2e8f0;
+    --text-muted: #7a8fa6;
+    --text-dim: #4a5568;
+    --gold: #f5c842;
+    --red: #ff4444;
+    --green: #00e676;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #060c18 0%, #0d1929 50%, #071220 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,107,53,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    opacity: 0.8;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, #a0c4ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  /* Nav */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 16px 20px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Main layout */
+  .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px; }
+
+  /* Section */
+  .section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* Cards */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-2px); }
+  .card-icon { font-size: 28px; margin-bottom: 12px; }
+  .card h3 { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* Key-value rows */
+  .kv-table { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .kv-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-key {
+    padding: 14px 20px;
+    background: rgba(255,255,255,0.02);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+  }
+  .kv-val {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .kv-val code {
+    background: rgba(0,212,255,0.1);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* Alert boxes */
+  .alert {
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    border-left: 3px solid;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .alert-tip { background: rgba(0,230,118,0.06); border-color: var(--green); }
+  .alert-warn { background: rgba(255,107,53,0.06); border-color: var(--accent2); }
+  .alert-info { background: rgba(0,212,255,0.06); border-color: var(--accent); }
+  .alert-key { background: rgba(245,200,66,0.06); border-color: var(--gold); }
+  .alert strong { font-weight: 600; display: block; margin-bottom: 4px; }
+  .alert-tip strong { color: var(--green); }
+  .alert-warn strong { color: var(--accent2); }
+  .alert-info strong { color: var(--accent); }
+  .alert-key strong { color: var(--gold); }
+
+  /* Frequency band visual */
+  .band-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .band-bar {
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .band-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .band-label { font-size: 12px; color: var(--text-muted); width: 80px; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; }
+  .band-fill { flex: 1; height: 32px; border-radius: 6px; display: flex; align-items: center; padding: 0 14px; font-size: 12px; font-weight: 600; }
+  .band-vhf { background: linear-gradient(90deg, rgba(0,212,255,0.3), rgba(0,212,255,0.15)); color: var(--accent); border: 1px solid rgba(0,212,255,0.3); }
+  .band-uhf { background: linear-gradient(90deg, rgba(124,252,0,0.3), rgba(124,252,0,0.15)); color: var(--accent3); border: 1px solid rgba(124,252,0,0.3); }
+  .band-restricted { background: rgba(255,68,68,0.1); color: var(--red); border: 1px solid rgba(255,68,68,0.2); font-size: 11px; }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 2px;
+  }
+  .tag-law { background: rgba(255,107,53,0.15); color: var(--accent2); }
+  .tag-tech { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .tag-op { background: rgba(124,252,0,0.15); color: var(--accent3); }
+  .tag-comm { background: rgba(245,200,66,0.15); color: var(--gold); }
+
+  /* Q-code table */
+  .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .q-code { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+  .q-meaning { font-size: 12px; color: var(--text-muted); }
+
+  /* Timeline */
+  .timeline { border-left: 2px solid var(--border); padding-left: 28px; }
+  .tl-item { position: relative; margin-bottom: 24px; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -35px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 8px rgba(0,212,255,0.5);
+  }
+  .tl-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: var(--text-muted); }
+
+  /* Progress pill */
+  .topic-list { display: flex; flex-direction: column; gap: 12px; }
+  .topic-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .topic-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    width: 40px;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .topic-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .topic-bar { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), rgba(0,212,255,0.5)); }
+  .topic-name { font-size: 14px; font-weight: 500; color: var(--text); width: 160px; flex-shrink: 0; }
+  .topic-count { font-size: 12px; color: var(--text-muted); }
+
+  /* Formula box */
+  .formula {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .formula-name { font-family: 'Noto Sans SC', sans-serif; font-size: 12px; color: var(--text-muted); font-weight: 400; }
+
+  /* Footer */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    nav { padding: 0 16px; }
+    .container { padding: 32px 16px; }
+    .kv-row { grid-template-columns: 1fr; }
+    .kv-key { border-right: none; border-bottom: 1px solid var(--border); }
+    .topic-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-label">📡 HAM RADIO · 业余无线电</div>
+  <h1>A 类操作证<br>学习手册</h1>
+  <p class="hero-sub">系统整理考试核心知识点——法律法规、系统原理、通信程序、频率规划，助你一次通过。</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">30</span>
+      <span class="stat-label">道单选题</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">≥25</span>
+      <span class="stat-label">题通过线</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">40 min</span>
+      <span class="stat-label">考试时间</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">≈374</span>
+      <span class="stat-label">题库总量</span>
+    </div>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a href="#overview">考试概览</a>
+  <a href="#law">法律法规</a>
+  <a href="#freq">频率规划</a>
+  <a href="#tech">系统原理</a>
+  <a href="#comm">通信程序</a>
+  <a href="#callsign">呼号规则</a>
+  <a href="#qcodes">Q 简语</a>
+  <a href="#tips">备考攻略</a>
+</nav>
+
+<div class="container">
+
+  <!-- 考试概览 -->
+  <div class="section" id="overview">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>考试概览</h2>
+    </div>
+
+    <div class="alert alert-info">
+      <strong>📋 A 类证书权限</strong>
+      取得 A 类证书后，可申请工作在 <strong>30～3000 MHz</strong> 频段、最大发射功率 <strong>≤25 W</strong> 的业余电台。操作证由 <strong>中国无线电协会</strong> 颁发。
+    </div>
+
+    <div class="topic-list" style="margin-bottom:24px;">
+      <div class="topic-row">
+        <span class="topic-name">法律法规</span>
+        <div class="topic-bar-wrap"><div class="topic-bar" style="width:40%"></div></div>
+        <span class="topic-pct">~40%</span>
+        <span class="topic-count">约 12 道题</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">无线电系统原理</span>
+        <div class="topic-bar-wrap"><div class="topic-bar" style="width:35%"></div></div>
+        <span class="topic-pct">~35%</span>
+        <span class="topic-count">约 10 道题</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">通信程序与方法</span>
+        <div class="topic-bar-wrap"><div class="topic-bar" style="width:15%"></div></div>
+        <span class="topic-pct">~15%</span>
+        <span class="topic-count">约 5 道题</span>
+      </div>
+      <div class="topic-row">
+        <span class="topic-name">无线电安全</span>
+        <div class="topic-bar-wrap"><div class="topic-bar" style="width:10%"></div></div>
+        <span class="topic-pct">~10%</span>
+        <span class="topic-count">约 3 道题</span>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🗓️</div>
+        <h3>备考时间</h3>
+        <p>有初中物理基础，全程复习约 <strong>2～6 小时</strong>即可通过，考前一晚刷题也完全来得及。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>备考策略</h3>
+        <p>题库共约 374 题，归纳后考点约 <strong>250 个</strong>，全为单选题，可直接背题库选项。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>推荐工具</h3>
+        <p>微信小程序「<strong>HAM 模拟考试</strong>」（无广告、答错有解析），以及在线模拟平台 cqid.cn。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 法律法规 -->
+  <div class="section" id="law">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>法律法规 <span class="tag tag-law">高频考点</span></h2>
+    </div>
+
+    <div class="kv-table" style="margin-bottom:20px;">
+      <div class="kv-row">
+        <div class="kv-key">最高无线电法规</div>
+        <div class="kv-val">《中华人民共和国无线电管理条例》，由 <code>国务院 + 中央军委</code> 制定</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">业余电台专项法规</div>
+        <div class="kv-val">《业余无线电台管理办法》，由 <code>工业和信息化部</code> 制定</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">频谱资源归属</div>
+        <div class="kv-val">《中华人民共和国民法典》第 252 条：无线电频谱资源属于<code>国家所有</code></div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">颁发操作证书</div>
+        <div class="kv-val"><code>中国无线电协会</code>（非运动协会、非地方协会）</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">监督管理机构</div>
+        <div class="kv-val">国家无线电管理机构 + 地方无线电管理机构（省、自治区、直辖市）</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">实施无线电管制</div>
+        <div class="kv-val"><code>国务院 + 中央军委</code>（地方：人民政府 + 相关军区）</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">电台执照有效期</div>
+        <div class="kv-val">到期前 <code>1 个月</code>办理续期，多台设备共用同一呼号</div>
+      </div>
+    </div>
+
+    <div class="alert alert-warn">
+      <strong>⚠️ 业余电台用途限制</strong>
+      业余电台<strong>只能用于技术研究和普及活动</strong>，不得用于牟利目的，不得转发广播、互联网聊天、电话通话等内容。<br>
+      <strong>例外：</strong>重大突发自然灾害时，可接受有关部门指定的应急通信工作。
+    </div>
+
+    <div class="alert alert-key">
+      <strong>💰 罚款金额（易错！）</strong>
+      · 擅自设置电台、有害干扰、胡乱发射：<code>1000～5000 元</code><br>
+      · 更改频率、将执照/呼号借给他人、伪造取得、后果严重：<code>30000 元以下</code><br>
+      · 违反治安管理规定：由<code>公安机关</code>处罚
+    </div>
+
+    <div class="kv-table">
+      <div class="kv-row">
+        <div class="kv-key">申请设台材料</div>
+        <div class="kv-val">① 《业余无线电台设置（变更）申请表》 ② 《业余无线电台技术资料申报表》</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">单省设台审批</div>
+        <div class="kv-val">设台地地方无线电管理机构</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">跨地/涉境外设台</div>
+        <div class="kv-val">国家无线电管理机构或其委托的设台地地方无线电管理机构</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 频率规划 -->
+  <div class="section" id="freq">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>频率规划 <span class="tag tag-tech">必考</span></h2>
+    </div>
+
+    <div class="band-visual">
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">A 类业余频段（30～3000 MHz 范围内常用频段）</div>
+
+      <div class="band-row">
+        <span class="band-label">VHF 段</span>
+        <div class="band-fill band-vhf">144 – 148 MHz &nbsp;（主要：144–148，卫星：145.8–146 MHz 保留）</div>
+      </div>
+      <div class="band-row">
+        <span class="band-label">UHF 段</span>
+        <div class="band-fill band-uhf">430 – 440 MHz &nbsp;（EME 保留：431.9–432.240，卫星保留：435–438 MHz）</div>
+      </div>
+      <div class="band-row" style="margin-bottom:0">
+        <span class="band-label">禁用/受限</span>
+        <div class="band-fill band-restricted">航空海事频率 · 卫星业余保留频点 · 超出国家划分范围的频率</div>
+      </div>
+    </div>
+
+    <div class="kv-table" style="margin-bottom:20px;">
+      <div class="kv-row">
+        <div class="kv-key">频率"划分"</div>
+        <div class="kv-val">国家将某频带列入频率划分表，规定可供业余业务使用</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">频率"分配"</div>
+        <div class="kv-val">将频率规定由一个或多个部门在指定区域内使用</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">频率"指配"</div>
+        <div class="kv-val">将频率批准给<strong>具体电台</strong>在规定条件下使用</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">A 类最大功率</div>
+        <div class="kv-val"><code>25 W</code>，频段 30～3000 MHz</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">ITU 分区</div>
+        <div class="kv-val">全球 75 区，中国属于 <code>33、42、43、44、50</code> 区</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">CQ 分区</div>
+        <div class="kv-val">全球 40 区，中国属于 <code>23、24、27</code> 区</div>
+      </div>
+    </div>
+
+    <div class="alert alert-warn">
+      <strong>⚠️ 145.8～146 MHz 频段保留给业余卫星通信</strong>
+      话音及其他通信方式<strong>不应占用</strong>该频段。
+    </div>
+  </div>
+
+  <!-- 系统原理 -->
+  <div class="section" id="tech">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>无线电系统原理 <span class="tag tag-tech">物理基础</span></h2>
+    </div>
+
+    <div class="alert alert-info">
+      <strong>💡 复习建议</strong>
+      本章以初中物理为基础，理解概念比死记公式重要。计算题可根据单位和数量级排除错误选项。
+    </div>
+
+    <div style="margin-bottom:24px;">
+      <div class="formula">
+        <span>f = 1 / T &nbsp;|&nbsp; λ = c / f</span>
+        <span class="formula-name">频率 / 波长 / 光速关系</span>
+      </div>
+      <div class="formula">
+        <span>P(dBm) = 10 × lg(P_mW / 1mW)</span>
+        <span class="formula-name">功率换算 dBm</span>
+      </div>
+      <div class="formula">
+        <span>f(MHz) × λ(m) ≈ 300</span>
+        <span class="formula-name">实用波长估算（c ≈ 3×10⁸ m/s）</span>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="card-icon">📻</div>
+        <h3>调制方式</h3>
+        <p><strong>AM</strong>（调幅）· <strong>FM</strong>（调频）· <strong>SSB</strong>（单边带，效率高）· <strong>CW</strong>（连续波/莫尔斯）</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔊</div>
+        <h3>失真类型</h3>
+        <p><strong>频率失真</strong>：各频率分量比例改变<br><strong>非线性失真</strong>：产生新频率分量<br><strong>相位失真</strong>：相位延迟差改变</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📡</div>
+        <h3>传播方式</h3>
+        <p><strong>地波</strong>：沿地表传播（低频）<br><strong>天波</strong>：电离层反射（中短波）<br><strong>直射波</strong>：视线距离（VHF/UHF）<br><strong>多径传播</strong>：多条路径到达</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>辐射定义</h3>
+        <p>辐射指任何源的能量流以<strong>无线电波形式</strong>向外发出，包括闪电产生的电磁波。<strong>不包括</strong>导线中的信号、电场、磁场。</p>
+      </div>
+    </div>
+
+    <div class="kv-table">
+      <div class="kv-row">
+        <div class="kv-key">杂散辐射</div>
+        <div class="kv-val">在基波频率以外发射的无用辐射，需控制在限值内</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">频率容限</div>
+        <div class="kv-val">发射频率偏离指定频率的允许最大偏差</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">电磁兼容</div>
+        <div class="kv-val">设备在其电磁环境中正常运行，且不对其他设备产生有害干扰</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">天线增益 dBi / dBd</div>
+        <div class="kv-val">dBi：相对各向同性天线；dBd：相对半波偶极子天线；dBd = dBi - 2.15</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通信程序 -->
+  <div class="section" id="comm">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>通信程序与方法 <span class="tag tag-comm">实操规范</span></h2>
+    </div>
+
+    <div class="kv-table" style="margin-bottom:20px;">
+      <div class="kv-row">
+        <div class="kv-key">CQ 呼叫</div>
+        <div class="kv-val">寻找任意对象通联时发出："CQ CQ CQ，DE（自己呼号）"</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">呼叫特定电台</div>
+        <div class="kv-val">先喊对方呼号 3 遍，再报自己呼号 3 遍（如：BG1XXX BG1XXX BG1XXX DE BG2YYY...）</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">回应他台</div>
+        <div class="kv-val">先报对方呼号，再报自己呼号</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">通联结束</div>
+        <div class="kv-val">73（最美好的祝愿）、SK（通联结束）、AR（传输结束）</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">字母解释法</div>
+        <div class="kv-val">用单词解释字母，如 A = Alpha, B = Bravo, C = Charlie……（NATO 字母表）</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">日志记录</div>
+        <div class="kv-val">必须记录：通信日期、时间（UTC）、频率、模式（MODE）、对方呼号</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">UTC 与北京时间</div>
+        <div class="kv-val">北京时间 = UTC + 8h（中国在东八区）</div>
+      </div>
+    </div>
+
+    <div class="alert alert-tip">
+      <strong>✅ 在中继台上通联</strong>
+      先监听是否有人在用 → 发出 CQ 或直接呼叫 → 报出自己呼号 → 短暂停顿等待应答。离开前报出结束语（"73"等）并提及"不长时间占用中继"。
+    </div>
+
+    <div class="alert alert-key">
+      <strong>🗺️ 梅登海德网格定位（Maidenhead Grid Square）</strong>
+      根据经纬度将地球表面网格划分，用于标示地理位置。<br>
+      · 4 字符格：经度 2° × 纬度 1°<br>
+      · 6 字符格：经度 5' × 纬度 2.5'<br>
+      格式举例：<code>OM88</code> 或 <code>OM88xx</code>
+    </div>
+  </div>
+
+  <!-- 呼号规则 -->
+  <div class="section" id="callsign">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>呼号规则 <span class="tag tag-op">操作必知</span></h2>
+    </div>
+
+    <div class="kv-table" style="margin-bottom:20px;">
+      <div class="kv-row">
+        <div class="kv-key">中国前缀</div>
+        <div class="kv-val"><code>B</code>（大陆）+ 数字（大区）+ 字母（后缀），如 BG1XXX</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">呼号编制</div>
+        <div class="kv-val">由<strong>国家无线电管理机构</strong>编制和分配</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">异地/移动操作</div>
+        <div class="kv-val">呼号格式：<code>B + 操作地代码 + /原呼号</code>，例如 B5/BG1XXX</div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">客席操作（做客他台）</div>
+        <div class="kv-val">可直接使用对方电台呼号，或在自己呼号后加 <code>/</code></div>
+      </div>
+      <div class="kv-row">
+        <div class="kv-key">多台设备</div>
+        <div class="kv-val">配备多台发射设备仍视为<strong>一个电台</strong>，使用<strong>同一呼号</strong></div>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <strong>📍 中国大区数字对照（常识了解）</strong>
+      1=华北，2=东北，3=华东，4=中南，5=华南，6=西南，7=西北，8=新疆，9=西藏
+    </div>
+  </div>
+
+  <!-- Q 简语 -->
+  <div class="section" id="qcodes">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>常用 Q 简语 <span class="tag tag-comm">通信必备</span></h2>
+    </div>
+
+    <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px;">Q 简语是国际通用的无线电通信缩语，考试会考部分核心 Q 码。</p>
+
+    <div class="q-grid">
+      <div class="q-card"><div class="q-code">QRB</div><div class="q-meaning">我台与你台的距离约为……</div></div>
+      <div class="q-card"><div class="q-code">QRG</div><div class="q-meaning">你的准确频率是……</div></div>
+      <div class="q-card"><div class="q-code">QRH</div><div class="q-meaning">你的频率有漂移</div></div>
+      <div class="q-card"><div class="q-code">QRI</div><div class="q-meaning">你的音调……（1好 3差）</div></div>
+      <div class="q-card"><div class="q-code">QRK</div><div class="q-meaning">信号可辨度……（1～5级）</div></div>
+      <div class="q-card"><div class="q-code">QRL</div><div class="q-meaning">我在忙（或：此频率有人用）</div></div>
+      <div class="q-card"><div class="q-code">QRM</div><div class="q-meaning">受到人为干扰</div></div>
+      <div class="q-card"><div class="q-code">QRN</div><div class="q-meaning">受到天电干扰</div></div>
+      <div class="q-card"><div class="q-code">QRO</div><div class="q-meaning">增大发射功率</div></div>
+      <div class="q-card"><div class="q-code">QRP</div><div class="q-meaning">减小发射功率（小功率操作）</div></div>
+      <div class="q-card"><div class="q-code">QRS</div><div class="q-meaning">请减慢发报速度</div></div>
+      <div class="q-card"><div class="q-code">QRT</div><div class="q-meaning">停止发射</div></div>
+      <div class="q-card"><div class="q-code">QRZ</div><div class="q-meaning">谁在呼叫我？</div></div>
+      <div class="q-card"><div class="q-code">QSB</div><div class="q-meaning">信号有衰落</div></div>
+      <div class="q-card"><div class="q-code">QSL</div><div class="q-meaning">我确认收到（确认卡）</div></div>
+      <div class="q-card"><div class="q-code">QSO</div><div class="q-meaning">通联（两台或多台之间）</div></div>
+      <div class="q-card"><div class="q-code">QSY</div><div class="q-meaning">请换到……频率发射</div></div>
+      <div class="q-card"><div class="q-code">QTH</div><div class="q-meaning">我的位置是……</div></div>
+    </div>
+  </div>
+
+  <!-- 备考攻略 -->
+  <div class="section" id="tips">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>备考攻略 & 考证流程</h2>
+    </div>
+
+    <div class="timeline" style="margin-bottom:32px;">
+      <div class="tl-item">
+        <div class="tl-title">① 刷题备考（1～7 天）</div>
+        <div class="tl-desc">使用微信小程序「HAM 模拟考试」或 exam.ham.upall.cn 刷题，目标连续模拟考试 ≥25 分。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">② 报名参加 A 类验证考试</div>
+        <div class="tl-desc">在当地无线电管理机构或中国无线电协会平台报名，各地频次不同（通常每月一次）。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">③ 通过考试，获得操作证书</div>
+        <div class="tl-desc">考后约 10 天公布成绩，由中国无线电协会颁发《业余电台操作证书》。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">④ 购买/准备设备（可先做）</div>
+        <div class="tl-desc">购买前查询设备在工信部是否有有效「型号核准代码」（针对业余业务）。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">⑤ 设备验机（有核准码可免检）</div>
+        <div class="tl-desc">携带设备至指定机构验机。持有效核准码的正品设备可免检。</div>
+      </div>
+      <div class="tl-item" style="margin-bottom:0">
+        <div class="tl-title">⑥ 申请电台执照 & 获取呼号</div>
+        <div class="tl-desc">向当地无线电管理机构提交两份申请表，审批通过后获得电台执照和专属呼号。全程约 1 个月。</div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>速记技巧</h3>
+        <p>法规类题目选项中，凡涉及"最长"或"最完整描述"的选项，通常是正确答案。技术术语解释题同理。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔁</div>
+        <h3>刷题重点</h3>
+        <p>优先刷<strong>法律法规</strong>和<strong>频率规划</strong>类题目，这两类分值比重最高，且多为纯记忆题。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏱️</div>
+        <h3>考场策略</h3>
+        <p>共 40 分钟，通常 15 分钟即可完成。开考后多数人会提前交卷。做完一遍后务必检查答题卡是否涂对。</p>
+      </div>
+    </div>
+
+    <div class="alert alert-tip" style="margin-top:20px;">
+      <strong>✅ 推荐备考资源</strong>
+      · 微信小程序：<strong>HAM 模拟考试</strong>（强推，答错有讲解）<br>
+      · 在线刷题：<strong>exam.ham.upall.cn</strong><br>
+      · 官方题库：中国无线电协会业余无线电分会网站下载<br>
+      · 参考文章：《中国 A 类业余无线电台操作证快速复习指北》
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>本手册内容基于中国无线电协会 A 类题库及考试大纲整理，仅供备考参考。</p>
+  <p style="margin-top:8px;">祝你顺利通过考试，早日拥有自己的呼号！<strong style="color:var(--accent)">73</strong> 🎙️</p>
+</footer>
+
+</body>
+</html>

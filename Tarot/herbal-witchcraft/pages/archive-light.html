@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的魔药包</title>
+    <style id="theme-vars">
+:root {
+  --herbal-background: #1a1f16; --herbal-foreground: #e8e0d0; --herbal-card: #252b1e; --herbal-card-foreground: #e8e0d0;
+  --herbal-popover: #2d3526; --herbal-popover-foreground: #e8e0d0; --herbal-primary: #4a6741; --herbal-primary-foreground: #f5f0e8;
+  --herbal-secondary: #8b7355; --herbal-accent-gold: #c9a84c; --herbal-accent-rose: #c48b7a; --herbal-accent-parchment: #d4c5a0;
+  --herbal-sage: #87a087; --herbal-muted: #6b7260; --herbal-muted-foreground: #b8b0a0; --herbal-border: #3d4a32;
+  --herbal-input: #2d3526; --herbal-ring: #c9a84c;
+  --herbal-radius-sm: 4px; --herbal-radius-md: 8px; --herbal-radius-lg: 12px; --herbal-radius-xl: 16px;
+  --herbal-font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --herbal-font-sans: 'Nunito', 'Segoe UI', sans-serif;
+  --herbal-shadow-soft: 0 2px 8px rgba(0,0,0,0.15);
+  --herbal-shadow-elevated: 0 4px 16px rgba(0,0,0,0.25);
+  --herbal-shadow-glow-gold: 0 0 20px rgba(201,168,76,0.15);
+  --herbal-success: #5a8a4a; --herbal-warning: #c9a84c; --herbal-error: #a0524d; --herbal-info: #6a8fa0;
+}
+.dark {
+  --herbal-background: #0f1310; --herbal-foreground: #ddd8c8; --herbal-card: #181e14; --herbal-card-foreground: #ddd8c8;
+  --herbal-popover: #1a2116; --herbal-popover-foreground: #ddd8c8; --herbal-primary: #5a8050; --herbal-primary-foreground: #eee8d8;
+  --herbal-muted: #4a5240; --herbal-muted-foreground: #a09888; --herbal-border: #2a3622; --herbal-input: #1a2116;
+}
+.light {
+  --herbal-background: #f5f0e6; --herbal-foreground: #2e2b24; --herbal-card: #ede8dc; --herbal-card-foreground: #2e2b24;
+  --herbal-popover: #e4dfd2; --herbal-popover-foreground: #2e2b24; --herbal-primary: #3d5a34; --herbal-primary-foreground: #f5f0e8;
+  --herbal-secondary: #7a6548; --herbal-accent-gold: #b89940; --herbal-accent-rose: #b07868; --herbal-accent-parchment: #c4b898;
+  --herbal-sage: #6e8a6e; --herbal-muted: #b0a890; --herbal-muted-foreground: #6a6050; --herbal-border: #d0c8b0;
+  --herbal-input: #e8e0d0; --herbal-ring: #b89940;
+  --herbal-shadow-soft: 0 1px 4px rgba(0,0,0,0.04);
+  --herbal-shadow-elevated: 0 2px 12px rgba(0,0,0,0.08);
+  --herbal-shadow-glow-gold: 0 0 16px rgba(184,153,64,0.12);
+}
+
+/* Typography Classes */
+.herbal-display {
+  font-family: var(--herbal-font-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.herbal-heading {
+  font-family: var(--herbal-font-serif);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+.herbal-body {
+  font-family: var(--herbal-font-sans);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+.herbal-caption {
+  font-family: var(--herbal-font-sans);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--herbal-muted-foreground);
+}
+
+/* Parchment Texture Background */
+.herbal-parchment-bg {
+  background-color: var(--herbal-background);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse at 80% 20%, rgba(196,139,122,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(135,160,135,0.04) 0%, transparent 50%);
+}
+
+/* Card with Specimen Frame Style */
+.herbal-specimen-card {
+  background: var(--herbal-card);
+  border: 1px solid var(--herbal-border);
+  border-radius: var(--herbal-radius-lg);
+  box-shadow: var(--herbal-shadow-soft);
+  position: relative;
+}
+.herbal-specimen-card::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: calc(var(--herbal-radius-lg) - 2px);
+  pointer-events: none;
+}
+
+/* Seal Wax Button Style */
+.herbal-btn-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.5rem;
+  background: linear-gradient(135deg, #8b3a3a 0%, #a0524d 50%, #8b3a3a 100%);
+  color: #f5f0e8;
+  font-family: var(--herbal-font-serif);
+  font-weight: 500;
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px rgba(139,58,58,0.4), inset 0 1px 2px rgba(255,255,255,0.15);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+.herbal-btn-seal:hover {
+  box-shadow: 0 4px 12px rgba(139,58,58,0.5), inset 0 1px 2px rgba(255,255,255,0.2), var(--herbal-shadow-glow-gold);
+  transform: translateY(-1px);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--herbal-background);
+    --color-foreground: var(--herbal-foreground);
+    --color-card: var(--herbal-card);
+    --color-card-foreground: var(--herbal-card-foreground);
+    --color-popover: var(--herbal-popover);
+    --color-popover-foreground: var(--herbal-popover-foreground);
+    --color-primary: var(--herbal-primary);
+    --color-primary-foreground: var(--herbal-primary-foreground);
+    --color-secondary: var(--herbal-secondary);
+    --color-muted: var(--herbal-muted);
+    --color-muted-foreground: var(--herbal-muted-foreground);
+    --color-border: var(--herbal-border);
+    --color-input: var(--herbal-input);
+    --color-ring: var(--herbal-ring);
+    --radius-sm: var(--herbal-radius-sm);
+    --radius-md: var(--herbal-radius-md);
+    --radius-lg: var(--herbal-radius-lg);
+    --radius-xl: var(--herbal-radius-xl);
+  }
+  @layer base {
+    body { background: var(--herbal-background); color: var(--herbal-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--herbal-background); }
+      .text-background { color: var(--herbal-background); }
+      .border-background { border-color: var(--herbal-background); }
+      .ring-background { --tw-ring-color: var(--herbal-background); }
+      .bg-foreground { background-color: var(--herbal-foreground); }
+      .text-foreground { color: var(--herbal-foreground); }
+      .border-foreground { border-color: var(--herbal-foreground); }
+      .ring-foreground { --tw-ring-color: var(--herbal-foreground); }
+      .bg-card { background-color: var(--herbal-card); }
+      .text-card { color: var(--herbal-card); }
+      .border-card { border-color: var(--herbal-card); }
+      .ring-card { --tw-ring-color: var(--herbal-card); }
+      .bg-card-foreground { background-color: var(--herbal-card-foreground); }
+      .text-card-foreground { color: var(--herbal-card-foreground); }
+      .border-card-foreground { border-color: var(--herbal-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--herbal-card-foreground); }
+      .bg-popover { background-color: var(--herbal-popover); }
+      .text-popover { color: var(--herbal-popover); }
+      .border-popover { border-color: var(--herbal-popover); }
+      .ring-popover { --tw-ring-color: var(--herbal-popover); }
+      .bg-popover-foreground { background-color: var(--herbal-popover-foreground); }
+      .text-popover-foreground { color: var(--herbal-popover-foreground); }
+      .border-popover-foreground { border-color: var(--herbal-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--herbal-popover-foreground); }
+      .bg-primary { background-color: var(--herbal-primary); }
+      .text-primary { color: var(--herbal-primary); }
+      .border-primary { border-color: var(--herbal-primary); }
+      .ring-primary { --tw-ring-color: var(--herbal-primary); }
+      .bg-primary-foreground { background-color: var(--herbal-primary-foreground); }
+      .text-primary-foreground { color: var(--herbal-primary-foreground); }
+      .border-primary-foreground { border-color: var(--herbal-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--herbal-primary-foreground); }
+      .bg-secondary { background-color: var(--herbal-secondary); }
+      .text-secondary { color: var(--herbal-secondary); }
+      .border-secondary { border-color: var(--herbal-secondary); }
+      .ring-secondary { --tw-ring-color: var(--herbal-secondary); }
+      .bg-muted { background-color: var(--herbal-muted); }
+      .text-muted { color: var(--herbal-muted); }
+      .border-muted { border-color: var(--herbal-muted); }
+      .ring-muted { --tw-ring-color: var(--herbal-muted); }
+      .bg-muted-foreground { background-color: var(--herbal-muted-foreground); }
+      .text-muted-foreground { color: var(--herbal-muted-foreground); }
+      .border-muted-foreground { border-color: var(--herbal-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--herbal-muted-foreground); }
+      .bg-border { background-color: var(--herbal-border); }
+      .text-border { color: var(--herbal-border); }
+      .border-border { border-color: var(--herbal-border); }
+      .ring-border { --tw-ring-color: var(--herbal-border); }
+      .bg-input { background-color: var(--herbal-input); }
+      .text-input { color: var(--herbal-input); }
+      .border-input { border-color: var(--herbal-input); }
+      .ring-input { --tw-ring-color: var(--herbal-input); }
+      .bg-ring { background-color: var(--herbal-ring); }
+      .text-ring { color: var(--herbal-ring); }
+      .border-ring { border-color: var(--herbal-ring); }
+      .ring-ring { --tw-ring-color: var(--herbal-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased herbal-parchment-bg">
+    <main class="pb-24">
+
+      <!-- ===== USER PROFILE CARD ===== -->
+      <header class="px-5 pt-12 pb-4" style="background: linear-gradient(180deg, var(--herbal-background) 60%, transparent 100%);">
+        <div class="flex items-center gap-4">
+          <!-- Avatar -->
+          <div class="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--herbal-accent-rose), #a06860); border: 2px solid rgba(184,153,64,0.3);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-primary-foreground);">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <!-- Name + Tag -->
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="herbal-display text-xl" style="color: var(--herbal-foreground);">小草巫师</h1>
+              <!-- Clover icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--herbal-sage); opacity: 0.7;">
+                <path d="M12 2C10 6 6 8 4 10C6 10 10 12 12 16C14 12 18 10 20 10C18 8 14 6 12 2Z" fill="currentColor" opacity="0.5"/>
+                <path d="M12 6L12 18" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium herbal-body" style="background: rgba(176,120,104,0.15); color: var(--herbal-accent-rose); border: 1px solid rgba(176,120,104,0.25);">灵性探索者</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== MY ARCHIVES SECTION ===== -->
+      <section class="px-4 mt-2">
+        <div class="herbal-specimen-card overflow-hidden" style="background: var(--herbal-card);">
+          <div class="p-4 pb-0">
+            <!-- Section header -->
+            <div class="flex items-center gap-2 mb-3">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-accent-gold);">
+                <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/>
+              </svg>
+              <h2 class="herbal-heading text-base" style="color: var(--herbal-accent-gold);">我的档案库</h2>
+            </div>
+          </div>
+
+          <!-- Profile Row 1: 我自己 -->
+          <a href="#" class="flex items-center gap-3 px-4 py-3 transition-colors" style="border-bottom: 1px solid var(--herbal-border); text-decoration: none;">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--herbal-accent-rose), #a06860);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: #fff;">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="herbal-heading text-sm" style="color: var(--herbal-card-foreground);">我自己</span>
+                <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium herbal-body" style="background: rgba(176,120,104,0.15); color: var(--herbal-accent-rose); border: 1px solid rgba(176,120,104,0.2); font-size: 0.65rem;">本人</span>
+              </div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="herbal-body text-xs" style="color: var(--herbal-muted-foreground);">1995.03.15</span>
+                <span class="herbal-body text-xs" style="color: var(--herbal-muted-foreground);">太阳 双鱼座</span>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-muted-foreground); opacity: 0.5;">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+
+          <!-- Profile Row 2: 小A -->
+          <a href="#" class="flex items-center gap-3 px-4 py-3 transition-colors" style="border-bottom: 1px solid var(--herbal-border); text-decoration: none;">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--herbal-sage), #5a7a5a);">
+              <span class="herbal-display text-sm" style="color: var(--herbal-primary-foreground);">A</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="herbal-heading text-sm" style="color: var(--herbal-card-foreground);">小A</span>
+                <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium herbal-body" style="background: rgba(110,138,110,0.15); color: var(--herbal-sage); border: 1px solid rgba(110,138,110,0.2); font-size: 0.65rem;">CP对象</span>
+              </div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="herbal-body text-xs" style="color: var(--herbal-muted-foreground);">1998.07.22</span>
+                <span class="herbal-body text-xs" style="color: var(--herbal-muted-foreground);">太阳 巨蟹座</span>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-muted-foreground); opacity: 0.5;">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+
+          <!-- Profile Row 3: 角色B -->
+          <a href="#" class="flex items-center gap-3 px-4 py-3 transition-colors" style="border-bottom: 1px solid var(--herbal-border); text-decoration: none;">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--herbal-sage), #4a6a4a);">
+              <span class="herbal-display text-sm" style="color: var(--herbal-primary-foreground);">B</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="herbal-heading text-sm" style="color: var(--herbal-card-foreground);">角色B</span>
+                <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium herbal-body" style="background: rgba(110,138,110,0.15); color: var(--herbal-sage); border: 1px solid rgba(110,138,110,0.2); font-size: 0.65rem;">影视角色</span>
+              </div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="herbal-body text-xs" style="color: var(--herbal-muted-foreground);">1992.11.08</span>
+                <span class="herbal-body text-xs" style="color: var(--herbal-muted-foreground);">太阳 天蝎座</span>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-muted-foreground); opacity: 0.5;">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+
+          <!-- Add New Profile Row -->
+          <button class="flex items-center justify-center gap-2 w-full px-4 py-3.5 transition-colors" style="color: var(--herbal-muted-foreground); border: none; background: transparent; cursor: pointer;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="opacity: 0.6;">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span class="herbal-body text-sm">添加新档案</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== BOTANICAL DIVIDER ===== -->
+      <div class="flex items-center gap-3 px-6 mt-6 mb-4">
+        <div class="flex-1 h-px" style="background: var(--herbal-border);"></div>
+        <div class="flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--herbal-accent-gold); opacity: 0.5;">
+            <path d="M12 22V8"/>
+            <path d="M12 8C9 8 6 6 4 2"/>
+            <path d="M12 8c3 0 6-2 8-6"/>
+            <path d="M12 14c-2.5 0-4.5-1.5-6-4"/>
+            <path d="M12 14c2.5 0 4.5-1.5 6-4"/>
+          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--herbal-sage); opacity: 0.4; transform: rotate(90deg);">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--herbal-accent-gold); opacity: 0.5; transform: scaleX(-1);">
+            <path d="M12 22V8"/>
+            <path d="M12 8C9 8 6 6 4 2"/>
+            <path d="M12 8c3 0 6-2 8-6"/>
+            <path d="M12 14c-2.5 0-4.5-1.5-6-4"/>
+            <path d="M12 14c2.5 0 4.5-1.5 6-4"/>
+          </svg>
+        </div>
+        <div class="flex-1 h-px" style="background: var(--herbal-border);"></div>
+      </div>
+
+      <!-- ===== READING HISTORY SECTION ===== -->
+      <section class="px-4">
+        <div class="herbal-specimen-card overflow-hidden" style="background: var(--herbal-card);">
+          <div class="p-4 pb-0">
+            <!-- Section header -->
+            <div class="flex items-center gap-2 mb-3">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-accent-gold);">
+                <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/>
+              </svg>
+              <h2 class="herbal-heading text-base" style="color: var(--herbal-accent-gold);">测算历史</h2>
+            </div>
+          </div>
+
+          <!-- History Entry -->
+          <a href="#" class="flex items-center gap-3 px-4 py-3 transition-colors" style="text-decoration: none;">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(184,153,64,0.1); border: 1px solid rgba(184,153,64,0.2);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--herbal-accent-gold);">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+                <line x1="12" y1="10" x2="12" y2="20"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="herbal-heading text-sm" style="color: var(--herbal-card-foreground);">每日塔罗 · 7月21日</span>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="herbal-body text-xs" style="color: var(--herbal-muted-foreground);">愚者 正位</span>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-muted-foreground); opacity: 0.5;">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== BOTANICAL DIVIDER ===== -->
+      <div class="flex items-center gap-3 px-6 mt-6 mb-4">
+        <div class="flex-1 h-px" style="background: var(--herbal-border);"></div>
+        <div class="flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--herbal-accent-gold); opacity: 0.5;">
+            <path d="M12 22V8"/>
+            <path d="M12 8C9 8 6 6 4 2"/>
+            <path d="M12 8c3 0 6-2 8-6"/>
+            <path d="M12 14c-2.5 0-4.5-1.5-6-4"/>
+            <path d="M12 14c2.5 0 4.5-1.5 6-4"/>
+          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--herbal-sage); opacity: 0.4; transform: rotate(90deg);">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--herbal-accent-gold); opacity: 0.5; transform: scaleX(-1);">
+            <path d="M12 22V8"/>
+            <path d="M12 8C9 8 6 6 4 2"/>
+            <path d="M12 8c3 0 6-2 8-6"/>
+            <path d="M12 14c-2.5 0-4.5-1.5-6-4"/>
+            <path d="M12 14c2.5 0 4.5-1.5 6-4"/>
+          </svg>
+        </div>
+        <div class="flex-1 h-px" style="background: var(--herbal-border);"></div>
+      </div>
+
+      <!-- ===== SETTINGS SECTION ===== -->
+      <section class="px-4">
+        <div class="herbal-specimen-card overflow-hidden" style="background: var(--herbal-card);">
+          <div class="p-4 pb-0">
+            <!-- Section header -->
+            <div class="flex items-center gap-2 mb-3">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-accent-gold);">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <h2 class="herbal-heading text-base" style="color: var(--herbal-accent-gold);">设置</h2>
+            </div>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="flex items-center gap-3 px-4 py-3 w-full transition-colors" style="border-bottom: 1px solid var(--herbal-border); background: transparent; color: var(--herbal-card-foreground); cursor: pointer; text-align: left;">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(184,153,64,0.1); border: 1px solid rgba(184,153,64,0.15);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-accent-gold);">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+            </div>
+            <span class="herbal-body text-sm flex-1">主题切换</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-muted-foreground); opacity: 0.5;">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+
+          <!-- Notification Settings -->
+          <button class="flex items-center gap-3 px-4 py-3 w-full transition-colors" style="border-bottom: 1px solid var(--herbal-border); background: transparent; color: var(--herbal-card-foreground); cursor: pointer; text-align: left;">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(110,138,110,0.1); border: 1px solid rgba(110,138,110,0.15);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-sage);">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </div>
+            <span class="herbal-body text-sm flex-1">通知设置</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-muted-foreground); opacity: 0.5;">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+
+          <!-- Clear Cache -->
+          <button class="flex items-center gap-3 px-4 py-3 w-full transition-colors" style="border-bottom: 1px solid var(--herbal-border); background: transparent; color: var(--herbal-card-foreground); cursor: pointer; text-align: left;">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(176,120,104,0.1); border: 1px solid rgba(176,120,104,0.15);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-accent-rose);">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+            </div>
+            <span class="herbal-body text-sm flex-1">清除缓存</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-muted-foreground); opacity: 0.5;">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+
+          <!-- About Us -->
+          <button class="flex items-center gap-3 px-4 py-3 w-full transition-colors" style="border-bottom: 1px solid var(--herbal-border); background: transparent; color: var(--herbal-card-foreground); cursor: pointer; text-align: left;">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(106,143,160,0.1); border: 1px solid rgba(106,143,160,0.15);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-info);">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+            </div>
+            <span class="herbal-body text-sm flex-1">关于我们</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-muted-foreground); opacity: 0.5;">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+
+          <!-- Logout -->
+          <button class="flex items-center gap-3 px-4 py-3 w-full transition-colors" style="background: transparent; color: var(--herbal-error); cursor: pointer; text-align: left;">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(160,82,77,0.1); border: 1px solid rgba(160,82,77,0.15);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-error);">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+            </div>
+            <span class="herbal-body text-sm flex-1">退出登录</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--herbal-error); opacity: 0.4;">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Bottom spacer -->
+      <div class="h-4"></div>
+
+      <!-- ===== BOTTOM TAB BAR ===== -->
+      <nav class="fixed bottom-0 left-0 right-0 z-50" style="height: 64px; background-color: var(--herbal-card); border-top: 1px solid var(--herbal-border);">
+        <div class="max-w-md mx-auto h-full flex items-center justify-around px-2">
+          <!-- 首页 -->
+          <a href="#" data-nav-key="home" data-dom-id="nav-home" class="flex flex-col items-center gap-0.5 py-1 px-3" style="color: var(--herbal-muted-foreground); text-decoration: none;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="text-xs whitespace-nowrap herbal-body">首页</span>
+          </a>
+          <!-- 自测 -->
+          <a href="#" data-nav-key="divination" data-dom-id="nav-tarot" class="flex flex-col items-center gap-0.5 py-1 px-3" style="color: var(--herbal-muted-foreground); text-decoration: none;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="12" y1="10" x2="12" y2="20"/></svg>
+            <span class="text-xs whitespace-nowrap herbal-body">自测</span>
+          </a>
+          <!-- 磕糖 -->
+          <a href="#" data-nav-key="cp" data-dom-id="nav-cp" class="flex flex-col items-center gap-0.5 py-1 px-3" style="color: var(--herbal-muted-foreground); text-decoration: none;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="text-xs whitespace-nowrap herbal-body">磕糖</span>
+          </a>
+          <!-- 我的 (active) -->
+          <a href="#" data-nav-key="archive" data-active="true" class="flex flex-col items-center gap-0.5 py-1 px-3" style="color: var(--herbal-accent-gold); text-decoration: none;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+            <span class="text-xs whitespace-nowrap herbal-body" style="font-weight: 600;">我的</span>
+          </a>
+        </div>
+      </nav>
+
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

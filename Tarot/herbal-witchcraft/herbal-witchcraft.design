@@ -1,0 +1,541 @@
+{
+  "data": [
+    {
+      "id": "page-home",
+      "title": "首页·暗主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/home.html",
+        "interactions": [
+          {
+            "domId": "cta-tarot",
+            "targetPageId": "page-tarot"
+          },
+          {
+            "domId": "cta-cp",
+            "targetPageId": "page-cp-portal"
+          },
+          {
+            "domId": "nav-tarot",
+            "targetPageId": "page-tarot",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-cp",
+            "targetPageId": "page-cp-portal",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-archive",
+            "targetPageId": "page-archive",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-tarot",
+      "title": "塔罗抽牌·暗主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 309,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/tarot.html",
+        "interactions": [
+          {
+            "domId": "cta-result",
+            "targetPageId": "page-result"
+          },
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-cp",
+            "targetPageId": "page-cp-portal",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-archive",
+            "targetPageId": "page-archive",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-lenormand",
+      "title": "雷诺曼抽牌·暗主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 309,
+        "y": 1272,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/lenormand.html",
+        "interactions": [
+          {
+            "domId": "cta-result",
+            "targetPageId": "page-result"
+          },
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-cp",
+            "targetPageId": "page-cp-portal",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-archive",
+            "targetPageId": "page-archive",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-astro-dice",
+      "title": "星骰投掷·暗主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 309,
+        "y": 841,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/astro-dice.html",
+        "interactions": [
+          {
+            "domId": "cta-result",
+            "targetPageId": "page-result"
+          },
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-cp",
+            "targetPageId": "page-cp-portal",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-archive",
+            "targetPageId": "page-archive",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-cp-portal",
+      "title": "CP测算·暗主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 309,
+        "y": 446,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/cp-portal.html",
+        "interactions": [
+          {
+            "domId": "cta-result",
+            "targetPageId": "page-result"
+          },
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-tarot",
+            "targetPageId": "page-tarot",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-archive",
+            "targetPageId": "page-archive",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-result",
+      "title": "秘典报告·暗主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 618,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/result.html",
+        "interactions": [
+          {
+            "domId": "back-previous",
+            "targetPageId": "page-home",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-archive",
+      "title": "档案库·暗主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 0,
+        "y": 3368,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/archive.html",
+        "interactions": [
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-tarot",
+            "targetPageId": "page-tarot",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-cp",
+            "targetPageId": "page-cp-portal",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-home-light",
+      "title": "首页·明主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167300000,
+      "canvasData": {
+        "x": 0,
+        "y": 1684,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/home-light.html",
+        "interactions": [
+          {
+            "domId": "cta-tarot",
+            "targetPageId": "page-tarot-light"
+          },
+          {
+            "domId": "cta-cp",
+            "targetPageId": "page-cp-portal-light"
+          },
+          {
+            "domId": "nav-tarot",
+            "targetPageId": "page-tarot-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-cp",
+            "targetPageId": "page-cp-portal-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-archive",
+            "targetPageId": "page-archive-light",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-tarot-light",
+      "title": "塔罗抽牌·明主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167300000,
+      "canvasData": {
+        "x": 309,
+        "y": 1684,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/tarot-light.html",
+        "interactions": [
+          {
+            "domId": "cta-result",
+            "targetPageId": "page-result-light"
+          },
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-cp",
+            "targetPageId": "page-cp-portal-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-archive",
+            "targetPageId": "page-archive-light",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-lenormand-light",
+      "title": "雷诺曼抽牌·明主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167300000,
+      "canvasData": {
+        "x": 309,
+        "y": 2956,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/lenormand-light.html",
+        "interactions": [
+          {
+            "domId": "cta-result",
+            "targetPageId": "page-result-light"
+          },
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-cp",
+            "targetPageId": "page-cp-portal-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-archive",
+            "targetPageId": "page-archive-light",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-astro-dice-light",
+      "title": "星骰投掷·明主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167300000,
+      "canvasData": {
+        "x": 309,
+        "y": 2525,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/astro-dice-light.html",
+        "interactions": [
+          {
+            "domId": "cta-result",
+            "targetPageId": "page-result-light"
+          },
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-cp",
+            "targetPageId": "page-cp-portal-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-archive",
+            "targetPageId": "page-archive-light",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-cp-portal-light",
+      "title": "CP测算·明主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167300000,
+      "canvasData": {
+        "x": 309,
+        "y": 2130,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/cp-portal-light.html",
+        "interactions": [
+          {
+            "domId": "cta-result",
+            "targetPageId": "page-result-light"
+          },
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-tarot",
+            "targetPageId": "page-tarot-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-archive",
+            "targetPageId": "page-archive-light",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-result-light",
+      "title": "秘典报告·明主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167300000,
+      "canvasData": {
+        "x": 618,
+        "y": 1684,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/result-light.html",
+        "interactions": [
+          {
+            "domId": "back-previous",
+            "targetPageId": "page-home-light",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-archive-light",
+      "title": "档案库·明主题",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1753167300000,
+      "canvasData": {
+        "x": 309,
+        "y": 3368,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/archive-light.html",
+        "interactions": [
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-tarot",
+            "targetPageId": "page-tarot-light",
+            "hideEdge": true
+          },
+          {
+            "domId": "nav-cp",
+            "targetPageId": "page-cp-portal-light",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "首页Hero背景",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 0,
+        "y": 3805
+      },
+      "devMetadata": {
+        "imageSrc": "assets/hero-parchment-bg.jpg"
+      }
+    },
+    {
+      "id": "image-002",
+      "title": "塔罗牌背面",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 309,
+        "y": 3805
+      },
+      "devMetadata": {
+        "imageSrc": "assets/tarot-card-back.jpg"
+      }
+    },
+    {
+      "id": "image-003",
+      "title": "星骰套装",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 618,
+        "y": 3805
+      },
+      "devMetadata": {
+        "imageSrc": "assets/astro-dice-set.jpg"
+      }
+    },
+    {
+      "id": "image-004",
+      "title": "报告页羊皮纸头部",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1753167240000,
+      "canvasData": {
+        "x": 927,
+        "y": 3805
+      },
+      "devMetadata": {
+        "imageSrc": "assets/result-parchment-header.jpg"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "mobile",
+    "projectName": "草药巫师·塔罗与占卜"
+  }
+}
